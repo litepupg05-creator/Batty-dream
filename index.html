@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطتي | My Dream World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --pink:#ff80b5;
+ --light:#ffe5f1;
+ --purple:#a78bfa;
+ --dark:#4b2852;
+}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ color:var(--dark);
+ background:linear-gradient(160deg,#fff0f7,#f7eaff,#ffe8f1);
+ overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+section{padding:75px 20px;text-align:center}
+h1,h2,p{margin-top:0}
+h2{font-size:30px;color:#d94d91}
+.subtitle{color:#9c6b91;margin-bottom:30px}
+.btn{
+ border:0;border-radius:30px;padding:13px 25px;
+ background:linear-gradient(135deg,#ff80b5,#c084fc);
+ color:white;font-weight:bold;font-size:15px;
+ box-shadow:0 6px 20px #e8a0cc66;
+ transition:.3s;
+}
+.btn:hover{transform:translateY(-3px)}
+.hidden{display:none!important}
+
+/* خلفية النجوم */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{
+ position:absolute;color:white;
+ text-shadow:0 0 10px #ff70b8;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+main{position:relative;z-index:1}
+
+/* شاشة البداية */
+#intro{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:25px;
+ background:linear-gradient(145deg,#ffd8eb,#eee0ff,#fff0f7);
+}
+.intro-card{
+ max-width:550px;width:100%;padding:40px 25px;
+ background:#ffffffb8;border:1px solid white;
+ border-radius:35px;box-shadow:0 15px 50px #b96d9b30;
+}
+.big-heart{font-size:65px;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{50%{transform:scale(1.15)}}
+.script{font-family:'Great Vibes',cursive;color:#e65b9e}
+#intro h1{font-size:48px;margin:5px}
+
+/* الأقسام */
+.hero{
+ min-height:80vh;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ background:radial-gradient(circle,#fff 0%,#ffe2f0 50%,#e9d9ff 100%);
+}
+.hero h1{font-size:clamp(40px,8vw,70px);margin:10px}
+.hero p{font-size:18px}
+.heart{color:#f36da9}
+
+/* الظرف */
+.envelope{
+ margin:25px auto;width:min(300px,85vw);height:190px;
+ background:#ff9dc7;border-radius:12px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;box-shadow:0 10px 25px #b96d9b40;
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:#ffc0dc;clip-path:polygon(0 0,100% 0,50% 58%);
+}
+.envelope span{z-index:1;font-size:50px}
+.letter{
+ max-width:550px;margin:20px auto;padding:25px;
+ background:#fff;border-radius:20px;line-height:2;
+ box-shadow:0 8px 25px #d68bb344;
+}
+
+/* النجوم */
+.star-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;max-width:500px;margin:auto;
+}
+.star-btn{
+ background:#ffffffb8;border:1px solid white;
+ border-radius:20px;padding:15px;font-size:35px;
+ transition:.3s;
+}
+.star-btn:hover{transform:scale(1.1)}
+.message-box{
+ margin:25px auto;padding:20px;max-width:450px;
+ background:white;border-radius:20px;min-height:70px;
+ line-height:1.9;
+}
+
+/* الصور */
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;max-width:850px;margin:auto;
+}
+.photo{
+ background:#fff;padding:8px;border-radius:18px;
+ box-shadow:0 5px 20px #b96d9b25;
+ cursor:pointer;transition:.3s;
+}
+.photo:hover{transform:rotate(-1deg) scale(1.03)}
+.photo img{
+ width:100%;height:190px;object-fit:cover;
+ border-radius:12px;background:#ffe0ee;
+}
+.photo p{margin:8px 0 2px;font-size:13px}
+@media(min-width:650px){
+ .gallery{grid-template-columns:repeat(4,1fr)}
+}
+
+/* نافذة الصورة */
+#photoModal,#giftModal{
+ position:fixed;inset:0;background:#38203bdc;
+ z-index:20;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+}
+.modal-card{
+ background:#fff0f7;border-radius:25px;padding:22px;
+ max-width:450px;width:100%;text-align:center;
+}
+#largePhoto{width:100%;max-height:55vh;object-fit:contain;border-radius:15px}
+
+/* اللعبة */
+.quiz-card{
+ max-width:500px;margin:auto;background:#ffffffc9;
+ padding:25px;border-radius:25px;
+}
+.quiz-options{display:grid;gap:10px}
+.quiz-options button{
+ padding:12px;border:1px solid #f4b3d2;
+ border-radius:15px;background:white;color:#9b4776;
+}
+.quiz-options button:hover{background:#ffe1ef}
+
+/* العداد */
+.counter{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.time-box{
+ background:white;border-radius:18px;padding:15px;
+ min-width:75px;box-shadow:0 5px 15px #d68bb322;
+}
+.time-box strong{display:block;font-size:25px;color:#e45c9d}
+
+/* الهدايا */
+.gift{font-size:85px;cursor:pointer;animation:heartbeat 1.5s infinite}
+footer{padding:30px;text-align:center;background:#f9ddec}
+#musicBtn{
+ position:fixed;bottom:18px;left:18px;z-index:10;
+ border:0;border-radius:50%;width:55px;height:55px;
+ font-size:23px;background:#e96da9;color:white;
+ box-shadow:0 5px 20px #c45a954d;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- شاشة البداية -->
+<div id="intro">
+ <div class="intro-card">
+  <div class="big-heart">💗</div>
+  <h1 class="script">Batty's Dream World</h1>
+  <h2>أهلاً يا بطتي الجميلة</h2>
+  <p>في عالم صغير معمول مخصوص عشانك...</p>
+  <p>كل ركن فيه حكاية، وكل نجمة فيها سر ❤️</p>
+  <button class="btn" onclick="enterWorld()">افتحي عالمك ✨</button>
+ </div>
+</div>
+
+<main id="world" class="hidden">
+
+<!-- الرئيسية -->
+<section class="hero">
+ <div style="font-size:65px">🌸✨🦋</div>
+ <h1 class="script">My Sweet Batty</h1>
+ <h2>أهلاً بيكي في عالمك يا بطتي 💗</h2>
+ <p>المكان ده مش شبه أي مكان... لأنه معمول ليكي إنتِ.</p>
+ <button class="btn" onclick="goTo('letter')">اكتشفي المفاجآت ↓</button>
+</section>
+
+<!-- الرسالة -->
+<section id="letter">
+ <h2>💌 رسالة من قلبي</h2>
+ <p class="subtitle">في ظرف مستنيكي تفتحيه...</p>
+ <div class="envelope" onclick="openLetter()">
+  <span>💌</span>
+ </div>
+ <div id="letterText" class="letter hidden">
+  <h3>إلى بطتي الجميلة ❤️</h3>
+  <p>
+   مش عارف أبدأ كلامي منين، بس عارف إن وجودك في حياتي
+   حاجة جميلة ومميزة جداً.
+   إنتِ مش مجرد شخص بحبه، إنتِ إنسانة ليها مكانة كبيرة
+   في قلبي، وضحكتك من الحاجات اللي بتخلي يومي أحلى.
+   عملتلك العالم الصغير ده عشان أقولك إنك غالية عندي،
+   وإن كل تفصيلة فيه معمولة بحب.
+  </p>
+  <p>بحبك يا بطتي ❤️</p>
+ </div>
+</section>
+
+<!-- النجوم -->
+<section id="starsSection">
+ <h2>⭐ سماء الأسرار</h2>
+ <p class="subtitle">اختاري نجمة واكتشفي رسالة مخبية ليكي</p>
+ <div class="star-grid">
+  <button class="star-btn" onclick="showStar(0)">⭐</button>
+  <button class="star-btn" onclick="showStar(1)">🌟</button>
+  <button class="star-btn" onclick="showStar(2)">✨</button>
+  <button class="star-btn" onclick="showStar(3)">💫</button>
+  <button class="star-btn" onclick="showStar(4)">⭐</button>
+  <button class="star-btn" onclick="showStar(5)">🌟</button>
+  <button class="star-btn" onclick="showStar(6)">✨</button>
+  <button class="star-btn" onclick="showStar(7)">💫</button>
+ </div>
+ <div id="starMessage" class="message-box">
+  اضغطي على أي نجمة يا بطتي 💗
+ </div>
+</section>
+
+<!-- الذكريات -->
+<section id="memories">
+ <h2>📸 متحف ذكرياتنا</h2>
+ <p class="subtitle">20 صورة، وكل صورة وراها حكاية</p>
+ <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- اللعبة -->
+<section id="quiz">
+ <h2>💕 سؤال من قلبي</h2>
+ <p class="subtitle">نشوف بطتي شاطرة قد إيه!</p>
+ <div class="quiz-card">
+  <h3 id="question">مين أجمل شخص في العالم؟</h3>
+  <div class="quiz-options" id="answers"></div>
+  <p id="quizFeedback"></p>
+  <button class="btn" id="nextQuestion" onclick="nextQuiz()" disabled>السؤال التالي</button>
+ </div>
+</section>
+
+<!-- العداد -->
+<section id="counterSection">
+ <h2>⏳ حكايتنا لسه مكملة</h2>
+ <p class="subtitle">كل يوم بيعدي بيضيف ذكرى جديدة لحكايتنا</p>
+ <div class="counter">
+  <div class="time-box"><strong id="days">0</strong>يوم</div>
+  <div class="time-box"><strong id="hours">0</strong>ساعة</div>
+  <div class="time-box"><strong id="minutes">0</strong>دقيقة</div>
+  <div class="time-box"><strong id="seconds">0</strong>ثانية</div>
+ </div>
+</section>
+
+<!-- الهدية -->
+<section id="gift">
+ <h2>🎁 آخر مفاجأة يا بطتي</h2>
+ <p class="subtitle">في هدية مستنياكي... افتحيها</p>
+ <div class="gift" onclick="openGift()">🎁</div>
+ <p>اضغطي على الهدية 💗</p>
+</section>
+
+<footer>
+ <h2 class="script">Forever in my heart</h2>
+ <p>صُنع بكل الحب لبطتي الجميلة ❤️</p>
+ <p>من شخص بيتمنى يشوفك دايماً مبسوطة.</p>
+</footer>
+
+</main>
+
+<!-- نافذة الصور -->
+<div id="photoModal" class="hidden" onclick="closePhoto()">
+ <div class="modal-card" onclick="event.stopPropagation()">
+  <img id="largePhoto" src="" alt="ذكرى جميلة">
+  <p id="photoCaption"></p>
+  <button class="btn" onclick="closePhoto()">إغلاق 💗</button>
+ </div>
+</div>
+
+<!-- نافذة الهدية -->
+<div id="giftModal" class="hidden" onclick="closeGift()">
+ <div class="modal-card" onclick="event.stopPropagation()">
+  <div style="font-size:60px">💗</div>
+  <h2>إلى بطتي...</h2>
+  <p style="line-height:2">
+   لو كان بإيدي أختار كل يوم من جديد،
+   كنت هختار إنك تكوني جزء من حكايتي.
+   أتمنى نفضل نكبر ونفرح ونصنع ذكريات حلوة،
+   ونفضل دايماً بنحاول نخلي أيام بعض أجمل.
+   شكراً إنك موجودة في حياتي.
+   إنتِ تستاهلي كل الحب والفرحة في الدنيا.
+  </p>
+  <h3>بحبك يا بطتي ❤️</h3>
+  <button class="btn" onclick="closeGift()">هفضل فاكرة الرسالة دي 💕</button>
+ </div>
+</div>
+
+<!-- الموسيقى -->
+<audio id="music" loop preload="none">
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<script>
+// نجوم الخلفية
+const starsBg=document.getElementById('stars');
+for(let i=0;i<45;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*15)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ starsBg.appendChild(s);
+}
+
+// دخول العالم
+function enterWorld(){
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('world').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+// الانتقال لقسم
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// الرسالة
+function openLetter(){
+ document.getElementById('letterText').classList.toggle('hidden');
+}
+
+// رسائل النجوم
+const starMessages=[
+ 'إنتِ من أجمل الحاجات اللي حصلت في حياتي ❤️',
+ 'ضحكتك عندي بالدنيا كلها 🌸',
+ 'أتمنى أيامك تكون مليانة فرحة زي ما بتفرحيني ✨',
+ 'وجودك بيضيف لحياتي حاجة جميلة 💗',
+ 'إنتِ تستاهلي كل الحاجات الحلوة 🦋',
+ 'كل ذكرى حلوة معاكي ليها مكان في قلبي 💌',
+ 'أتمنى نفضل نعمل ذكريات جديدة سوا ⭐',
+ 'رسالة سرية: بطتي دي غالية أوي عندي 💕'
+];
+function showStar(i){
+ document.getElementById('starMessage').textContent=starMessages[i];
+}
+
+// معرض 20 صورة
+const captions=[
+ 'بداية حكاية جميلة 💗','ضحكة مستحيل تتنسي 🌸',
+ 'ذكرى في قلبي ❤️','أحلى وقت ✨',
+ 'لحظة مميزة 🦋','تفصيلة بحبها 💕',
+ 'يوم جميل أوي 🌷','من الذكريات الغالية 💌',
+ 'ضحكتنا الحلوة 💗','حكاية لسه مستمرة ⭐',
+ 'أحلى صدفة 🌸','لحظة من العمر ❤️',
+ 'معاكي الوقت أجمل ✨','ذكرى مبتتنسيش 🦋',
+ 'يوم من أيامنا 💕','تفاصيل صغيرة وسعادة كبيرة 🌷',
+ 'صورة بحبها 💌','من قلبي ليكي 💗',
+ 'حكاية بطتي ❤️','والأجمل لسه جاي ✨'
+];
+const gallery=document.getElementById('gallery');
+for(let i=1;i<=20;i++){
+ const card=document.createElement('div');
+ card.className='photo';
+ const src=`photos/${i}.jpg`;
+ card.innerHTML=`
+  <img src="${src}" alt="ذكرى ${i}"
+   onerror="this.src='https://placehold.co/400x300/ffe0ee/d94d91?text=Photo+${i}'">
+  <p>${captions[i-1]}</p>`;
+ card.onclick=()=>openPhoto(src,captions[i-1]);
+ gallery.appendChild(card);
+}
+function openPhoto(src,caption){
+ document.getElementById('largePhoto').src=src;
+ document.getElementById('photoCaption').textContent=caption;
+ document.getElementById('photoModal').classList.remove('hidden');
+}
+function closePhoto(){
+ document.getElementById('photoModal').classList.add('hidden');
+}
+
+// اللعبة
+const questions=[
+ {q:'مين أجمل شخص في العالم؟',a:['بطتي طبعاً ❤️','القمر 🌙','النجوم ⭐'],correct:0},
+ {q:'إيه أحلى حاجة في يومك؟',a:['الأكل 🍕','رسالة حلوة 💌','إنك تضحكي 🌸'],correct:2},
+ {q:'لو عندنا يوم فاضي نعمل إيه؟',a:['نخرج سوا 🌷','نتفرج على فيلم 🎬','كل ده مع بعض 💗'],correct:2},
+ {q:'مين يستاهل كل الحب؟',a:['بطتي 🦋','بطتي برضه 💕','الإجابة معروفة ❤️'],correct:0}
+];
+let qIndex=0;
+function loadQuiz(){
+ const q=questions[qIndex];
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('quizFeedback').textContent='';
+ document.getElementById('nextQuestion').disabled=true;
+ const answers=document.getElementById('answers');
+ answers.innerHTML='';
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');
+  b.textContent=answer;
+  b.onclick=()=>{
+   [...answers.children].forEach(x=>x.disabled=true);
+   if(i===q.correct){
+    document.getElementById('quizFeedback').textContent='إجابة صح يا بطتي! 💗';
+   }else{
+    document.getElementById('quizFeedback').textContent='إجابة جميلة، بس أنا عندي إجابة تانية ❤️';
+   }
+   document.getElementById('nextQuestion').disabled=false;
+  };
+  answers.appendChild(b);
+ });
+}
+function nextQuiz(){
+ qIndex=(qIndex+1)%questions.length;
+ loadQuiz();
+}
+loadQuiz();
+
+// العداد: غيري التاريخ لتاريخ بداية علاقتكم
+const startDate=new Date('2026-03-17T00:00:00');
+function updateCounter(){
+ let diff=Math.max(0,Date.now()-startDate.getTime());
+ const day=86400000,hour=3600000,minute=60000;
+ document.getElementById('days').textContent=Math.floor(diff/day);
+ document.getElementById('hours').textContent=Math.floor(diff%day/hour);
+ document.getElementById('minutes').textContent=Math.floor(diff%hour/minute);
+ document.getElementById('seconds').textContent=Math.floor(diff%minute/1000);
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+// الهدية
+function openGift(){
+ document.getElementById('giftModal').classList.remove('hidden');
+}
+function closeGift(){
+ document.getElementById('giftModal').classList.add('hidden');
+}
+
+// الموسيقى
+let playing=false;
+async function toggleMusic(){
+ const audio=document.getElementById('music');
+ const btn=document.getElementById('musicBtn');
+ if(!playing){
+  try{
+   await audio.play();
+   playing=true;
+   btn.textContent='⏸️';
+  }catch(e){
+   alert('ضيفي ملف song.mp3 في مجلد الموقع وجربي تاني.');
+  }
+ }else{
+  audio.pause();
+  playing=false;
+  btn.textContent='🎵';
+ }
+}
+</script>
+</body>
+</html>
